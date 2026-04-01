@@ -17,23 +17,26 @@ function divide(number1,number2){
     }
 }
 //three variables that saves the are declared here
-let number1=0,number2=0,operator;
+let number1="",number2="",operator;
 //selecting of the objects
 const btn =document.querySelectorAll(`.number`);
 const display = document.querySelector(`.displayer`);
 const eqlSign = document.querySelector(`.equal-sign`);
+const clear = document.querySelector(`.clear`);
 //looping through the btns to save the numberst inputed 
 btn.forEach((btn)=>{
     btn.addEventListener(`click`, (event)=>{
-        
-     const val=Number(event.target.textContent);
+     const val=event.target.textContent;
         if(!operator){
-        number1=val;
+        number1+=val;
+display.textContent=number1;
         }
        else{
-number2=val
+       
+number2+=val
+display.textContent=number2;
        }
-        display.textContent=val;
+        
         console.log(number1,number2)
     })
 })
@@ -47,9 +50,11 @@ btnOperator.forEach((btn)=>{
 })
  //to listen to the event of clicking of the = sign to call the operat function
   eqlSign.addEventListener(`click`,()=>{
-        display.textContent=operat(number1,number2,operator);
+        display.textContent=operat(Number(number1),Number(number2),operator);
   })
-        
+     clear.addEventListener(`click`, ()=>{
+        display.textContent="";
+     })   
 // the function that calls all calculation working functions
 function operat(number1,number2,operator){
     
